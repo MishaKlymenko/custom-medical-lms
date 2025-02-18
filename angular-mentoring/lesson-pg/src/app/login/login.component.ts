@@ -1,26 +1,45 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {FormBuilder, FormGroup ,Validators, ReactiveFormsModule} from '@angular/forms';
 import { Router } from '@angular/router';
 
+import { MatInputModule } from '@angular/material/input';
+import { MatCardModule } from '@angular/material/card';
+import {MatButtonModule} from '@angular/material/button';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
+  styleUrl: './login.component.scss',
   imports: [
-    FormsModule
+    ReactiveFormsModule,
+    MatInputModule,
+    MatCardModule,
+    MatButtonModule
   ]
 })
 export class LoginComponent {
-  email: string = '';
-  password: string = '';
+  logIn: FormGroup;
 
-  constructor(private router: Router) {}
+  ngOnInit(): void {
+
+  }
+  constructor(private router: Router, private fb: FormBuilder) {
+    this.logIn = fb.group({
+      email: ["", [Validators.required, Validators.email]],
+      password: ["", [Validators.required, Validators.minLength(8)]]
+    })
+  }
 
   onLogin() {
-    if (this.email === 'mklyme97@gmail.com' && this.password === 'password') {
-      this.router.navigate(['/home']);
+    if (this.logIn.valid) {
+      const { email, password } = this.logIn.value;
+      if (email === 'mklyme97@gmail.com' && password === 'password') {
+        this.router.navigate(['/home']);
+      } else {
+        alert('Неправильний логін або пароль');
+      }
     } else {
-      alert('Неправильний логін або пароль');
+      alert('Невалідні дані');
     }
   }
 }
