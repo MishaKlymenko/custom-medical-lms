@@ -1,11 +1,99 @@
-<h1>Реєстрація</h1>
-<form (ngSubmit)="onSignUp()">
-    <label for="email">Email:</label>
-    <input type="email" [(ngModel)]="email" name="email" required>
+<form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="registration-form mat-elevation-z4">
+    <mat-card>
+        <mat-card-title>Реєстрація</mat-card-title>
+        <mat-card-content>
+            <div class="form-group">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Ім'я *</mat-label>
+                    <input matInput id="firstName" type="text" formControlName="firstName">
+                    @if (f['firstName'].invalid && f['firstName'].touched) {
+                    <mat-error>Це поле обов'язкове</mat-error>
+                    }
+                </mat-form-field>
+            </div>
 
-    <label for="password">Пароль:</label>
-    <input type="password" [(ngModel)]="password" name="password" required>
+            <div class="form-group">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Прізвище *</mat-label>
+                    <input matInput id="lastName" type="text" formControlName="lastName">
+                    @if (f['lastName'].invalid && f['lastName'].touched) {
+                    <mat-error>Це поле обов'язкове</mat-error>
+                    }
+                </mat-form-field>
+            </div>
 
-    <button type="submit">Зареєструватися</button>
-    <a routerLink="/login">Вже є акаунт?</a>
+            <div class="form-group">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Email *</mat-label>
+                    <input matInput id="email" type="email" formControlName="email">
+                    @if (f['email'].invalid && f['email'].touched) {
+                    <mat-error>Введіть коректний email</mat-error>
+                    }
+                </mat-form-field>
+            </div>
+
+            <div class="form-group">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Пароль *</mat-label>
+                    <input matInput id="password" type="password" formControlName="password">
+                    @if (f['password'].invalid && f['password'].touched) {
+                    <mat-error>Пароль повинен містити мінімум 8 символів, одну цифру та велику літеру</mat-error>
+                    }
+                </mat-form-field>
+            </div>
+
+            <div class="form-group">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Підтвердження пароля *</mat-label>
+                    <input matInput id="confirmPassword" type="password" formControlName="confirmPassword">
+                    @if (f['confirmPassword'].invalid && f['confirmPassword'].touched) {
+                    <mat-error>Паролі не співпадають</mat-error>
+                    }
+                </mat-form-field>
+            </div>
+
+            <div class="form-group">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Вік</mat-label>
+                    <input matInput id="age" type="number" formControlName="age" min="18" max="99">
+                    @if (f['age'].invalid && f['age'].touched) {
+                    <mat-error>Вік повинен бути від 18 до 99 років</mat-error>
+                    }
+                </mat-form-field>
+            </div>
+
+            <div class="form-group">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Країна проживання</mat-label>
+                    <mat-select formControlName="country">
+                        <mat-option value="">Оберіть країну</mat-option>
+                        <mat-option value="ukraine">Україна</mat-option>
+                        <mat-option value="poland">Польща</mat-option>
+                        <mat-option value="germany">Німеччина</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="form-group">
+                <label>Стать</label>
+                <mat-radio-group formControlName="gender" class="radio-group">
+                    <mat-radio-button value="male">Чоловіча</mat-radio-button>
+                    <mat-radio-button value="female">Жіноча</mat-radio-button>
+                </mat-radio-group>
+            </div>
+
+            <div class="form-group">
+                <mat-checkbox formControlName="terms">Я погоджуюсь з умовами</mat-checkbox>
+                @if (f['terms'].invalid && f['terms'].touched) {
+                <mat-error>Ви повинні погодитись з умовами</mat-error>
+                }
+            </div>
+        </mat-card-content>
+
+        <mat-card-actions class="action-buttons">
+            <button mat-raised-button color="primary" type="submit"
+                [disabled]="!registrationForm.valid">Зареєструватися</button>
+            <button mat-button type="button" (click)="onClear()">Очистити форму</button>
+        </mat-card-actions>
+    </mat-card>
 </form>

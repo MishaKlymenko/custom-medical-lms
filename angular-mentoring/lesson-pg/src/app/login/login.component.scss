@@ -1,3 +1,21 @@
-.card-form {
-    max-width: 500px;
+mat-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+mat-form-field {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+mat-icon {
+    margin-right: 8px;
+}
+
+.actions {
+    text-align: right;
+    margin-top: 20px;
 }
