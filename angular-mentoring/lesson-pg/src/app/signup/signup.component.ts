@@ -31,6 +31,7 @@ export class SignupComponent implements OnInit {
   constructor(private fb: FormBuilder, private router: Router) {}
 
   ngOnInit() {
+    // винести в функцію initForm
     this.registrationForm = this.fb.group(
       {
         firstName: ['', Validators.required],
@@ -55,7 +56,6 @@ export class SignupComponent implements OnInit {
       { validators: this.passwordMatchValidator }
     );
 
-    // Завантаження збережених даних з localStorage
     const savedData = localStorage.getItem('registrationFormData');
     if (savedData) {
       this.registrationForm.patchValue(JSON.parse(savedData));
@@ -76,14 +76,10 @@ export class SignupComponent implements OnInit {
 
    onSubmit() {
     if (this.registrationForm.valid) {
-      // Зберігаємо дані в localStorage
       localStorage.setItem(
         'registrationFormData',
         JSON.stringify(this.registrationForm.value)
       );
-
-      console.log(this.registrationForm.value);
-      alert('Реєстрація успішна!');
       this.router.navigate(['/login']);
     }
   }
