@@ -1,0 +1,178 @@
+/* Mobile First Styles */
+body .container.courses-archive {
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 16px !important;
+    box-sizing: border-box !important;
+}
+
+body .archive-title {
+    text-align: center !important;
+    margin-bottom: 20px !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+
+/* Search */
+body .courses-search {
+    margin-bottom: 20px !important;
+    text-align: center !important;
+}
+
+body .courses-search input {
+    padding: 10px 15px !important;
+    font-size: 16px !important;
+    width: 100% !important;
+    max-width: 400px !important;
+    border: 1px solid #ccc !important;
+    border-radius: 8px !important;
+}
+
+/* Layout */
+body .courses-content {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+}
+
+body .courses-filters {
+    order: 2 !important;
+}
+
+body .courses-grid {
+    order: 1 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+}
+
+/* Course Card */
+body .course-card {
+    background: #fff !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 0.2s ease !important;
+}
+
+body .course-card:hover {
+    transform: translateY(-4px) !important;
+}
+
+/* Thumbnail */
+body .course-thumbnail {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    /* Пропорції */
+}
+
+body .course-thumbnail img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+/* Badges */
+body .course-badges {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+}
+
+body .badge {
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    color: #fff !important;
+}
+
+body .badge-date {
+    background: #d35400 !important;
+}
+
+body .badge-permanent {
+    background: #27ae60 !important;
+}
+
+body .badge-price {
+    background: #1a615c !important;
+}
+
+body .badge-bpr {
+    background: #2980b9 !important;
+}
+
+/* Info */
+body .course-info {
+    padding: 15px !important;
+}
+
+body .course-info h2 {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin-bottom: 8px !important;
+}
+
+body .course-rating {
+    font-size: 14px !important;
+    color: #f39c12 !important;
+    margin-bottom: 10px !important;
+}
+
+body .btn.btn-details {
+    padding: 8px 14px !important;
+    background: #1a615c !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 14px !important;
+    text-align: center !important;
+    transition: background 0.2s ease !important;
+}
+
+body .btn.btn-details:hover {
+    background: #14514d !important;
+}
+
+/* Tablet ≥768px */
+@media (min-width: 768px) {
+    body .courses-content {
+        flex-direction: row !important;
+        align-items: flex-start !important;
+    }
+
+    body .courses-filters {
+        flex: 0 0 250px !important;
+    }
+
+    body .courses-grid {
+        flex: 1 !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* Laptop/Desktop ≥1200px */
+@media (min-width: 1200px) {
+    body .courses-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+    body .course-thumbnail {
+        aspect-ratio: 4 / 3 !important;
+        /* Менша висота для красивих пропорцій */
+    }
+}
+
+/* Large Screens ≥1600px */
+@media (min-width: 1600px) {
+    body .courses-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}

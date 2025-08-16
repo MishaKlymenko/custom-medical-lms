@@ -1,0 +1,107 @@
+/* Базовий контейнер */
+.medilex-archive * {
+    box-sizing: border-box !important;
+}
+
+/* Структура */
+.medilex-archive .courses-content {
+    display: flex !important;
+    gap: 30px !important;
+}
+
+.medilex-archive .courses-filters {
+    width: 250px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Сітка */
+.medilex-archive .courses-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+    gap: 20px !important;
+}
+
+/* Картка */
+.medilex-archive .course-card {
+    background: #fff !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Зображення */
+.medilex-archive .course-image img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+}
+
+/* Текст */
+.medilex-archive .course-body {
+    padding: 16px !important;
+}
+
+.medilex-archive .course-title {
+    font-size: 22px !important;
+    margin: 0 0 5px !important;
+}
+
+.medilex-archive .course-level {
+    font-weight: bold !important;
+    color: #d00 !important;
+    margin-bottom: 10px !important;
+}
+
+.medilex-archive .course-tags .tag {
+    display: inline-block !important;
+    border: 1px solid #ccc !important;
+    border-radius: 20px !important;
+    padding: 4px 10px !important;
+    font-size: 13px !important;
+    margin: 2px 5px 2px 0 !important;
+}
+
+/* Опис */
+.medilex-archive .course-desc {
+    font-size: 14px !important;
+    color: #555 !important;
+    margin-bottom: 15px !important;
+}
+
+/* Бейджі */
+.medilex-archive .course-badges {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 15px !important;
+}
+
+.medilex-archive .badge {
+    font-size: 12px !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    color: #fff !important;
+}
+
+.medilex-archive .badge-permanent { background: #28a745 !important; }
+.medilex-archive .badge-date { background: #007bff !important; }
+.medilex-archive .badge-price { background: #dc3545 !important; }
+.medilex-archive .badge-bpr { background: #6f42c1 !important; }
+
+/* Кнопка */
+.medilex-archive .btn-join {
+    display: inline-block !important;
+    padding: 10px 18px !important;
+    background: #dc3545 !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    transition: background 0.3s ease !important;
+}
+
+.medilex-archive .btn-join:hover {
+    background: #c82333 !important;
+}

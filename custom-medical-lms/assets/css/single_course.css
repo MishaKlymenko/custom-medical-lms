@@ -1,0 +1,145 @@
+/* ======= SINGLE COURSE PAGE ======= */
+.single-medilex_course .medilex-course-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.single-medilex_course .course-main {
+    flex: 2;
+    min-width: 0;
+}
+
+.single-medilex_course .course-sidebar {
+    flex: 1;
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    align-self: flex-start;
+}
+
+.single-medilex_course .course-section {
+    margin-bottom: 25px;
+}
+
+.single-medilex_course .course-section h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.single-medilex_course .course-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.single-medilex_course .course-price,
+.single-medilex_course .course-bpr,
+.single-medilex_course .course-format,
+.single-medilex_course .course-badge {
+    margin-bottom: 12px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.single-medilex_course .course-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    background: #eaeaea;
+}
+
+.single-medilex_course .course-badge.permanent {
+    background: #4caf50;
+    color: white;
+}
+
+.single-medilex_course .register-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #c0392b;
+    color: white !important;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.single-medilex_course .register-btn:hover {
+    background: #a93226;
+}
+
+/* ======= MODAL ======= */
+.single-medilex_course .course-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(0,0,0,0.6);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.single-medilex_course .course-modal-content {
+    background: white;
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 20px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.single-medilex_course .course-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.single-medilex_course #course-register-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.single-medilex_course #course-register-form input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* ======= ADAPTIVE ======= */
+@media (max-width: 992px) {
+    .single-medilex_course .medilex-course-wrapper {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .single-medilex_course .medilex-course-wrapper {
+        flex-direction: column;
+    }
+
+    .single-medilex_course .course-sidebar {
+        order: -1; /* Переносимо сайдбар вище контенту на мобільному */
+    }
+}
